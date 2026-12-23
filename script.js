@@ -70,14 +70,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const result = await response.json();
 
-        if (!response.ok || !result.success) {
+        if (!response.ok || (result.success !== true && result.success !== 'true')) {
           throw new Error(result.message || 'The message could not be sent.');
         }
 
         contactStatus.textContent = 'Thanks! Your message has been sent.';
         contactStatus.classList.add('success');
         contactForm.reset();
-      } catch {
+      } catch (error) {
+        console.error('FormSubmit contact form error:', error);
         contactStatus.textContent = 'Sorry, your message could not be sent. Please try again or email aysssss12@gmail.com.';
         contactStatus.classList.add('error');
       } finally {

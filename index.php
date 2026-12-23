@@ -605,7 +605,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span>📧</span>
                     <div>
                         <b>Email</b>
-                        <a href="mailto:ayushkandoliya12@gmail.com">ayushkandoliya12@gmail.com</a>
+                        <a href="mailto:aysssss12@gmail.com">aysssss12@gmail.com</a>
                     </div>
                 </div>
 

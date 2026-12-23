@@ -5,5 +5,5 @@ return [
     'smtp_host'         => 'smtp.gmail.com',
     'smtp_username'     => 'ayushkandoliya12@gmail.com',
     'smtp_app_password' => '**************',
-    'recipient_email'   => 'ayushkandoliya12@gmail.com'
+    'recipient_email'   => 'aysssss12@gmail.com'
 ];
