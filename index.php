@@ -427,6 +427,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h2>Work <span class="gradient">Experience</span></h2>
         </div>
 
+        <div class="timeline">
             <div class="timeline-entry">
 
                 <span class="timeline-label">6 Month TRAINING</span><br>
@@ -443,7 +444,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </p>
 
             </div>
-            <div class="timeline">
             <div class="timeline-entry">
 
                 <span class="timeline-label">2.5 YEARS</span>
