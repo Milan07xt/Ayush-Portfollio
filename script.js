@@ -31,4 +31,58 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  const contactDialog = document.getElementById('contact-dialog');
+  const contactForm = document.getElementById('contact-form');
+  const contactStatus = document.getElementById('contact-form-status');
+  const submitButton = document.getElementById('contact-form-submit');
+
+  if (contactDialog) {
+    document.querySelectorAll('[data-open-contact-dialog]').forEach(trigger => {
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        if (!contactDialog.open) contactDialog.showModal();
+        const nameField = document.getElementById('contact-name');
+        if (nameField) nameField.focus();
+      });
+    });
+
+    const closeButton = contactDialog.querySelector('.dialog-close');
+    if (closeButton) closeButton.addEventListener('click', () => contactDialog.close());
+
+    contactDialog.addEventListener('click', event => {
+      if (event.target === contactDialog) contactDialog.close();
+    });
+  }
+
+  if (contactForm && contactStatus && submitButton) {
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      contactStatus.textContent = 'Sending your message…';
+      contactStatus.className = 'form-status';
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(contactForm)
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'The message could not be sent.');
+        }
+
+        contactStatus.textContent = 'Thanks! Your message has been sent.';
+        contactStatus.classList.add('success');
+        contactForm.reset();
+      } catch {
+        contactStatus.textContent = 'Sorry, your message could not be sent. Please try again or email aysssss12@gmail.com.';
+        contactStatus.classList.add('error');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
 });

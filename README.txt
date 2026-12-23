@@ -11,8 +11,10 @@ SETUP
 VERCEL DEPLOYMENT
 The Vercel build runs `node build.mjs` and publishes only the static portfolio page,
 its CSS/JavaScript, and the resume from `dist`. PHP source files and the PHP/MySQL
-project folders are not included in the deployment. The hosted portfolio uses direct
-email and phone links; the PHP projects need a separate PHP/MySQL host.
+project folders are not included in the deployment. The hosted portfolio uses a
+FormSubmit contact dialog to send messages to aysssss12@gmail.com; the PHP projects
+need a separate PHP/MySQL host. Confirm FormSubmit's activation email before relying
+on message delivery.
 
 PROJECTS
 The AD-Cart and Hotel-ayush project cards link to AD-Cart/index.php and

@@ -203,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="hero-actions">
                 <a class="btn primary" href="#projects">Explore Projects ↗</a>
-                <a class="btn secondary" href="#contact">Contact Me</a>
+                <a class="btn secondary" href="#contact" data-open-contact-dialog>Contact Me</a>
                 <a class="btn text-btn" href="ayush.pdf" target="_blank" rel="noopener">View Resume ↗</a>
             </div>
 
@@ -287,7 +287,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     My goal is to grow as a professional Web Developer.
                 </p>
 
-                <a class="btn primary" href="#contact">Let's Connect ↗</a>
+                <a class="btn primary" href="#contact" data-open-contact-dialog>Let's Connect ↗</a>
             </div>
 
         </div>
@@ -410,7 +410,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>PHP</span>
                     </div>
 
-                    <a href="#contact">Contact for details ↗</a>
+                    <a href="#contact" data-open-contact-dialog>Contact for details ↗</a>
                 </div>
             </article>
 
@@ -599,6 +599,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <p>I'm open to web projects, professional opportunities and learning new things.</p>
 
+                <button class="btn primary" type="button" data-open-contact-dialog>Send a message ↗</button>
+
                 <div class="contact-detail">
                     <span>📧</span>
                     <div>
@@ -628,6 +630,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </section>
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <div class="dialog-header">
+        <div>
+            <p class="eyebrow">LET'S CONNECT</p>
+            <h2 id="contact-dialog-title">Send me a message</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close message dialog">&times;</button>
+    </div>
+
+    <p class="dialog-description">Your message will be sent to Ayush's inbox.</p>
+
+    <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/aysssss12@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New portfolio contact message">
+
+        <div class="honeypot" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input id="contact-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" type="text" name="name" maxlength="100" autocomplete="name" required>
+
+        <label for="contact-email">Your email</label>
+        <input id="contact-email" type="email" name="email" maxlength="150" autocomplete="email" required>
+
+        <label for="contact-subject">Subject</label>
+        <input id="contact-subject" type="text" name="subject" maxlength="200">
+
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
+
+        <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+
+        <button class="btn primary submit-btn" id="contact-form-submit" type="submit">Send message</button>
+    </form>
+</dialog>
 
 </main>
 
