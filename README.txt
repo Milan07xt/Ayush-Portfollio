@@ -15,7 +15,8 @@ project folders are not included in the deployment. The hosted portfolio uses di
 email and phone links; the PHP projects need a separate PHP/MySQL host.
 
 PROJECTS
-The AD-Cart and Hotel-ayush projects require a separate PHP/MySQL host. Their cards
-link to the portfolio contact section instead of broken local deployment paths.
+The AD-Cart and Hotel-ayush project cards link to AD-Cart/index.php and
+Hotel-ayush/index.php for local PHP development. These folders are not included in
+the Vercel static deployment, so the project links are not live on the hosted site.
 RESUME
 Put your PDF file in this project folder and name it resume.pdf, or change the link in index.php.

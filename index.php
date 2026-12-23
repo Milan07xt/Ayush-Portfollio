@@ -369,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>MySQL</span>
                     </div>
 
-                    <a href="#contact">Request a demo ↗</a>
+                    <a href="AD-Cart/index.php">Open project (local) ↗</a>
                 </div>
             </article>
 
@@ -389,7 +389,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>JavaScript</span>
                     </div>
 
-                    <a href="#contact">Request a demo ↗</a>
+                    <a href="Hotel-ayush/index.php">Open project (local) ↗</a>
                 </div>
             </article>
 
