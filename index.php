@@ -369,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>MySQL</span>
                     </div>
 
-                    <a href="AD-Cart/index.php">Open project ↗</a>
+                    <a href="#contact">Request a demo ↗</a>
                 </div>
             </article>
 
@@ -389,7 +389,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>JavaScript</span>
                     </div>
 
-                    <a href="Hotel-ayush/index.php">Open project ↗</a>
+                    <a href="#contact">Request a demo ↗</a>
                 </div>
             </article>
 
@@ -401,7 +401,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="project-body">
                     <h3>Personal Portfolio</h3>
-                    <p>Responsive portfolio website with a contact form and modern layout.</p>
+                    <p>Responsive portfolio website with a modern layout and direct contact links.</p>
 
                     <div class="tags">
                         <span>HTML</span>
@@ -410,7 +410,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>PHP</span>
                     </div>
 
-                    <a href="#contact">Contact / details ↗</a>
+                    <a href="#contact">Contact for details ↗</a>
                 </div>
             </article>
 
@@ -427,7 +427,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h2>Work <span class="gradient">Experience</span></h2>
         </div>
 
-        <div class="timeline">
             <div class="timeline-entry">
 
                 <span class="timeline-label">6 Month TRAINING</span><br>
@@ -604,7 +603,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span>📧</span>
                     <div>
                         <b>Email</b>
-                        <a href="mailto:ayushkandoliya12@gmail.com">aysssss12@gmail.com</a>
+                        <a href="mailto:ayushkandoliya12@gmail.com">ayushkandoliya12@gmail.com</a>
                     </div>
                 </div>
 

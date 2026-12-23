@@ -15,12 +15,14 @@ SETUP
    Create App Password in Google Account security settings; 2-Step Verification must be enabled.
 8. Open http://localhost/ayush_portfolio/index.php
 
-CONTACT FORM
-- Every valid message is saved to the messages table.
-- Email delivery is attempted only after SMTP config is filled and PHPMailer is installed.
-- SMTP failures are logged in PHP error log; don't put real credentials in public repos.
+VERCEL DEPLOYMENT
+The Vercel build runs `node build.mjs` and publishes only the static portfolio page,
+its CSS/JavaScript, and the resume from `dist`. PHP source files and the PHP/MySQL
+project folders are not included in the deployment. The hosted portfolio uses direct
+email and phone links; the PHP projects need a separate PHP/MySQL host.
 
-PROJECT LINKS
-The project cards currently link to AD-Cart and Hotel-ayush folders if you place those projects beside this portfolio. Edit index.php to change these URLs.
+PROJECTS
+The AD-Cart and Hotel-ayush projects require a separate PHP/MySQL host. Their cards
+link to the portfolio contact section instead of broken local deployment paths.
 RESUME
 Put your PDF file in this project folder and name it resume.pdf, or change the link in index.php.
