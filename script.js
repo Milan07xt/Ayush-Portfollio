@@ -63,15 +63,32 @@ document.addEventListener('DOMContentLoaded', () => {
       submitButton.disabled = true;
 
       try {
+        const body = new URLSearchParams();
+        for (const [name, value] of new FormData(contactForm)) {
+          if (typeof value === 'string') body.append(name, value);
+        }
+
         const response = await fetch(contactForm.action, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(contactForm)
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body
         });
-        const result = await response.json();
+        let result;
+
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error(`FormSubmit returned an invalid response (HTTP ${response.status}).`);
+        }
 
         if (!response.ok || (result.success !== true && result.success !== 'true')) {
-          throw new Error(result.message || 'The message could not be sent.');
+          const reason = typeof result.message === 'string' && result.message.trim()
+            ? result.message
+            : `FormSubmit rejected the message (HTTP ${response.status}).`;
+          throw new Error(reason);
         }
 
         contactStatus.textContent = 'Thanks! Your message has been sent.';
@@ -79,7 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.reset();
       } catch (error) {
         console.error('FormSubmit contact form error:', error);
-        contactStatus.textContent = 'Sorry, your message could not be sent. Please try again or email aysssss12@gmail.com.';
+        const reason = error instanceof Error ? error.message : 'Unknown FormSubmit error.';
+        contactStatus.textContent = `Message not sent: ${reason} If this is the first submission, confirm FormSubmit's activation email. You can also email `;
+        const emailLink = document.createElement('a');
+        emailLink.href = 'mailto:aysssss12@gmail.com';
+        emailLink.textContent = 'aysssss12@gmail.com';
+        contactStatus.append(emailLink, '.');
         contactStatus.classList.add('error');
       } finally {
         submitButton.disabled = false;
